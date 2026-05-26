@@ -1,0 +1,32 @@
+        in case where:
+        <li>
+            <button onclick="jsAlert()" xpath="1" style>Click for JS Alert</button>
+        </li>
+
+
+        // 1. Best: role + visible accessible name
+        page.getByRole(AriaRole.BUTTON,
+                        new Page.GetByRoleOptions().setName("Click for JS Alert"))
+                .click();
+
+
+        /** MORE VALID OPTIONS:
+        // 2. Good: visible text
+        page.getByText("Click for JS Alert").click();
+        // 2.1. Also valid if exact text needed
+        page.getByText("Click for JS Alert",
+                        new Page.GetByTextOptions().setExact(true))
+                .click();
+        // 3. Good: CSS by button text
+        page.locator("button:text('Click for JS Alert')").click();
+        // 4. OK: CSS by attribute
+        page.locator("button[onclick='jsAlert()']").click();
+        // 5. OK but less preferred: XPath by visible text
+        page.locator("//button[text()='Click for JS Alert']").click();
+        // 6. OK but less preferred: XPath by attribute
+        page.locator("//button[@onclick='jsAlert()']").click();
+        // 7. Only if needed: first button on page
+        page.locator("button").nth(0).click();
+        // 8. If using regex
+        page.getByText(Pattern.compile("Click for JS Alert")).click();
+        */

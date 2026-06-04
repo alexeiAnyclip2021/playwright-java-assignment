@@ -3,6 +3,8 @@ package base;
 import com.microsoft.playwright.*;
 import org.testng.annotations.AfterMethod;
 
+import java.util.Arrays;
+
 public class TestBase {
 
     protected Playwright pw;
@@ -17,6 +19,18 @@ public class TestBase {
                 .setHeadless(setHeadless)
                 .setSlowMo(setSlowMo));
         context = browser.newContext();
+        page = context.newPage();
+    }
+
+    public void setUp(String channel, boolean setHeadless, int setSlowMo, String arguments) {
+        pw = Playwright.create();
+        browser = pw.chromium().launch(new BrowserType.LaunchOptions()
+                .setChannel(channel)
+                .setHeadless(setHeadless)
+                .setSlowMo(setSlowMo)
+                .setArgs(Arrays.asList(arguments)));
+        context = browser.newContext(new Browser.NewContextOptions()
+                .setViewportSize(null));
         page = context.newPage();
     }
 

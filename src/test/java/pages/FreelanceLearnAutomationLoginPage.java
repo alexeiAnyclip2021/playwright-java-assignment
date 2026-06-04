@@ -32,6 +32,14 @@ public class FreelanceLearnAutomationLoginPage {
         return page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("New user? Signup"));
     }
 
+    public Locator loginContainer(){
+        return page.locator("#login_container");
+    }
+
+    public Locator getSocialLinks(){
+        return loginContainer().locator("//div[@class='social-btns'] //a");
+    }
+
     public void verifyOnSignInPage(){
         page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Sign In")).waitFor();
     }

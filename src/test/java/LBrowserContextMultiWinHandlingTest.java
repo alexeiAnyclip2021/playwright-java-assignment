@@ -1,47 +1,31 @@
+import base.TestBase;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 import lombok.extern.slf4j.Slf4j;
-import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import pages.FreelanceLearnAutomationLoginPage;
 
 import java.util.List;
 
 @Slf4j
-public class L_BrowserContext_MultiWinHandling {
+public class LBrowserContextMultiWinHandlingTest extends TestBase {
 
-    Playwright pw;
-    Browser browser;
-    BrowserContext context;
-    Page page;
+    FreelanceLearnAutomationLoginPage loginPage;
 
     @BeforeMethod
-    public void setUp() {
-        pw = Playwright.create();
-        browser = pw.chromium().launch(new BrowserType.LaunchOptions()
-                .setChannel("chrome")
-                .setHeadless(false)
-                .setSlowMo(500));
-        context = browser.newContext();
-        page = context.newPage();
-    }
+    public void setUp(){
+        setUp("chrome", false, 1000);
+        loginPage = new FreelanceLearnAutomationLoginPage(page);
 
-    @AfterClass
-    public void tearDown() {
-        if (page != null) page.close();
-        if (browser != null) browser.close();
-        if (context != null) context.close();
-        if (pw != null) pw.close();
     }
 
     @Test
     public void multipleWin() {
 
-        page.navigate("https://freelance-learn-automation.vercel.app/login");
+        loginPage.open();
 
-        Locator loginContainer = page.locator("#login_container");
-
-        Locator socialLinks = loginContainer.locator("//div[@class='social-btns'] //a");
+        Locator socialLinks = loginPage.getSocialLinks();
         log.info(String.valueOf(socialLinks.count()));
 
         for (int i = 0; i < socialLinks.count(); i++) {
@@ -63,12 +47,6 @@ public class L_BrowserContext_MultiWinHandling {
                 break;
             }
         }
-
-//        Page newPage = context.waitForPage(()->{
-//            page.locator("a[href='https://youtube.com/MukeshOtwani']").nth(0).click();
-//        });
-
-
     }
 
     private void checkAndClosePopUp(Page p) {
@@ -81,6 +59,4 @@ public class L_BrowserContext_MultiWinHandling {
             closePopupBtn.first().click();
         }
     }
-
-
 }

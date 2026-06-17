@@ -14,14 +14,26 @@ public class FreelanceLearnAutomationLoginPage {
         this.page = page;
     }
 
+    public Page getPage() {
+        return page;
+    }
+
     private Locator emailField() {
         return page.getByRole(AriaRole.TEXTBOX,
                 new Page.GetByRoleOptions().setName("Enter Email")); //.fill("one_click123@mail.com");
     }
 
+    public Locator getEmailField(){
+        return emailField();
+    }
+
     private Locator passwordField() {
         return page.getByRole(AriaRole.TEXTBOX,
                 new Page.GetByRoleOptions().setName("Enter Password")); //.fill("passwordOneClick");
+    }
+
+    public Locator getPasswordField(){
+        return passwordField();
     }
 
     private Locator signInBtn() {

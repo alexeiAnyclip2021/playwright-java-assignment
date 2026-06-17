@@ -22,6 +22,16 @@ public class TestBase {
         page = context.newPage();
     }
 
+    public void setUp(String channel, boolean setHeadless, int setSlowMo, Browser.NewContextOptions options) {
+        pw = Playwright.create();
+        browser = pw.chromium().launch(new BrowserType.LaunchOptions()
+                .setChannel(channel)
+                .setHeadless(setHeadless)
+                .setSlowMo(setSlowMo));
+        context = browser.newContext(options);
+        page = context.newPage();
+    }
+
     public void setUp(String channel, boolean setHeadless, int setSlowMo, String arguments) {
         pw = Playwright.create();
         browser = pw.chromium().launch(new BrowserType.LaunchOptions()
@@ -31,6 +41,27 @@ public class TestBase {
                 .setArgs(Arrays.asList(arguments)));
         context = browser.newContext(new Browser.NewContextOptions()
                 .setViewportSize(null));
+        page = context.newPage();
+    }
+
+    public void setUp(String channel,
+                      boolean headless,
+                      int slowMo,
+                      Tracing.StartOptions tracingOptions) {
+
+        pw = Playwright.create();
+
+        browser = pw.chromium().launch(new BrowserType.LaunchOptions()
+                .setChannel(channel)
+                .setHeadless(headless)
+                .setSlowMo(slowMo));
+
+        context = browser.newContext();
+
+        if (tracingOptions != null) {
+            context.tracing().start(tracingOptions);
+        }
+
         page = context.newPage();
     }
 

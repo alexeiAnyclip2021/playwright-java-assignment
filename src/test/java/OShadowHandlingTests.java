@@ -1,5 +1,4 @@
 import base.TestBase;
-import com.microsoft.playwright.Frame;
 import com.microsoft.playwright.FrameLocator;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -15,12 +14,12 @@ public class OShadowHandlingTests extends TestBase {
     String pageURL = "https://selectorshub.com/xpath-practice-page/";
 
     @BeforeMethod
-    public void setUp(){
+    public void setUp() {
         setUp("chrome", false, 1500);
     }
 
     @Test
-    public void interactingWithElementsWithinShadowDom(){
+    public void interactingWithElementsWithinShadowDom() {
         page.navigate(pageURL);
 
         Locator shadowRoot = page.locator("div#userName");
